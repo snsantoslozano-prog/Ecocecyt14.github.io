@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Recicla en el CECyT 14 | Luis Enrique Erro – IPN</title>
+<style>
+  :root{
+    --guinda:#6b1d45;
+    --guinda-osc:#4a1230;
+    --verde:#2e9e5b;
+    --verde-claro:#e6f6ec;
+    --azul:#2a7fd4;
+    --amarillo:#f4b400;
+    --gris:#f5f5f2;
+    --texto:#222;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:'Segoe UI',Tahoma,Arial,sans-serif;color:var(--texto);background:#fff;line-height:1.6}
+  a{color:inherit;text-decoration:none}
+  section{padding:70px 20px}
+  .contenedor{max-width:1100px;margin:auto}
+  h2{font-size:2rem;color:var(--guinda);text-align:center;margin-bottom:10px}
+  .sub{text-align:center;color:#666;margin-bottom:40px}
+
+  /* NAV */
+  nav{position:sticky;top:0;z-index:50;background:var(--guinda);color:#fff;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+  nav .contenedor{display:flex;justify-content:space-between;align-items:center;padding:14px 20px;flex-wrap:wrap;gap:10px}
+  nav .logo{font-weight:700;font-size:1.05rem}
+  nav ul{display:flex;gap:18px;list-style:none;flex-wrap:wrap}
+  nav a{font-size:.95rem;opacity:.9}
+  nav a:hover{opacity:1;text-decoration:underline}
+
+  /* HERO */
+  .hero{background:linear-gradient(135deg,var(--guinda) 0%,var(--guinda-osc) 55%,#1c6b3f 100%);color:#fff;text-align:center;padding:100px 20px 120px;position:relative;overflow:hidden}
+  .hero h1{font-size:clamp(2rem,5vw,3.4rem);margin-bottom:14px}
+  .hero p{max-width:700px;margin:0 auto 28px;font-size:1.15rem;opacity:.95}
+  .hero .escuela{letter-spacing:2px;text-transform:uppercase;font-size:.85rem;opacity:.85;margin-bottom:14px}
+  .btn{display:inline-block;background:var(--verde);color:#fff;padding:14px 30px;border-radius:40px;font-weight:600;transition:.25s;border:none;cursor:pointer;font-size:1rem}
+  .btn:hover{transform:translateY(-3px);box-shadow:0 8px 18px rgba(0,0,0,.3)}
+  .btn.sec{background:transparent;border:2px solid #fff;margin-left:10px}
+  .flota{position:absolute;font-size:3rem;opacity:.18;animation:flotar 7s ease-in-out infinite}
+  .flota:nth-child(1){left:6%;top:20%}
+  .flota:nth-child(2){right:8%;top:30%;animation-delay:1.5s}
+  .flota:nth-child(3){left:15%;bottom:12%;animation-delay:3s}
+  .flota:nth-child(4){right:18%;bottom:15%;animation-delay:2s}
+  @keyframes flotar{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-22px) rotate(12deg)}}
+  .ola{position:absolute;bottom:-1px;left:0;width:100%}
+
+  /* CONTADORES */
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px;text-align:center}
+  .stat{background:var(--verde-claro);border-radius:16px;padding:28px 10px}
+  .stat .num{font-size:2.6rem;font-weight:800;color:var(--verde)}
+  .stat small{display:block;color:#555}
+
+  /* POR QUE */
+  .tarjetas{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:24px}
+  .tarjeta{background:#fff;border-radius:16px;padding:28px;box-shadow:0 4px 18px rgba(0,0,0,.09);transition:.25s;border-top:5px solid var(--verde)}
+  .tarjeta:hover{transform:translateY(-6px)}
+  .tarjeta .ico{font-size:2.6rem;margin-bottom:10px}
+  .tarjeta h3{color:var(--guinda);margin-bottom:8px}
+
+  /* CONSECUENCIAS */
+  .tarjeta.roja{border-top-color:#c0392b}
+  .tarjeta.roja h3{color:#a93226}
+  #consecuencias{background:#fff8f7}
+  #consecuencias .aviso{max-width:820px;margin:34px auto 0;background:#fdecea;border-left:5px solid #c0392b;border-radius:12px;padding:18px 22px;font-size:.97rem;color:#7b241c}
+  #consecuencias .aviso strong{color:#a93226}
+
+  /* CONSEJOS */
+  .consejos{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
+  .consejo{display:flex;gap:16px;align-items:flex-start;background:#fff;padding:20px;border-radius:14px;box-shadow:0 3px 12px rgba(0,0,0,.08);transition:.25s}
+  .consejo:hover{transform:translateY(-4px)}
+  .consejo .num{flex:none;width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--verde),var(--guinda));color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:.95rem}
+  .consejo strong{display:block;color:var(--guinda);margin-bottom:2px}
+  .consejo p{font-size:.92rem;color:#555;margin:0}
+  .dato-clave{max-width:820px;margin:34px auto 0;background:var(--verde-claro);border-left:5px solid var(--verde);border-radius:12px;padding:18px 22px;font-size:.97rem;text-align:center}
+  .dato-clave strong{color:var(--guinda)}
+
+  /* CONTENEDORES */
+  .fondo-gris{background:var(--gris)}
+  .botes{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:22px}
+  .bote{border-radius:18px;padding:24px 18px;color:#fff;text-align:center;box-shadow:0 6px 16px rgba(0,0,0,.15)}
+  .bote .ico{font-size:3rem}
+  .bote h3{margin:8px 0}
+  .bote ul{list-style:none;font-size:.92rem;margin-top:8px}
+  .bote.azul{background:var(--azul)}
+  .bote.verde{background:var(--verde)}
+  .bote.gris{background:#6d7278}
+  .bote.amarillo{background:var(--amarillo);color:#3a2d00}
+
+  /* JUEGO */
+  .juego{background:#fff;border-radius:20px;box-shadow:0 6px 24px rgba(0,0,0,.12);padding:30px;text-align:center}
+  #objeto{font-size:5rem;margin:10px 0}
+  #nombreObjeto{font-weight:600;font-size:1.2rem;margin-bottom:18px}
+  .opciones{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+  .opciones button{padding:12px 20px;border:none;border-radius:12px;color:#fff;font-weight:600;cursor:pointer;font-size:.95rem;transition:.2s}
+  .opciones button:hover{transform:scale(1.07)}
+  .o-azul{background:var(--azul)}.o-verde{background:var(--verde)}.o-gris{background:#6d7278}.o-amarillo{background:var(--amarillo);color:#3a2d00!important}
+  #mensaje{min-height:30px;margin-top:18px;font-weight:600}
+  #puntos{margin-top:8px;color:var(--guinda);font-weight:700}
+
+  /* TIEMPO DE DESCOMPOSICION */
+  .barras .fila{margin-bottom:18px}
+  .barras .etq{display:flex;justify-content:space-between;font-weight:600;margin-bottom:4px}
+  .barra{height:18px;background:#e5e5e5;border-radius:10px;overflow:hidden}
+  .barra div{height:100%;width:0;background:linear-gradient(90deg,var(--verde),var(--guinda));border-radius:10px;transition:width 1.6s ease}
+
+  /* ===== MUESTREO / DATOS ===== */
+  #datos{background:#f0f7f2}
+  .resumen{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:18px;margin-bottom:38px}
+  .res-item{background:#fff;border-radius:14px;padding:18px 20px;display:flex;gap:14px;align-items:center;box-shadow:0 3px 12px rgba(0,0,0,.08);border-left:5px solid var(--verde)}
+  .res-item .res-ico{font-size:2rem;line-height:1}
+  .res-item strong{display:block;font-size:1.45rem;color:var(--guinda);line-height:1.15}
+  .res-item small{color:#666}
+
+  .subtitulo{color:var(--guinda);font-size:1.2rem;margin:0 0 14px;text-align:left}
+  .subtitulo + .pastel-grid{margin-top:0}
+
+  .tabla-wrap{background:#fff;border-radius:16px;box-shadow:0 4px 18px rgba(0,0,0,.09);overflow:hidden;margin-bottom:38px}
+  .tabla-scroll{overflow-x:auto}
+  table{width:100%;border-collapse:collapse;font-size:.95rem;min-width:560px}
+  thead{background:var(--guinda);color:#fff}
+  th,td{padding:11px 16px;text-align:left}
+  th{font-weight:600;font-size:.9rem;letter-spacing:.3px}
+  td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+  tbody tr:nth-child(even){background:var(--verde-claro)}
+  tbody tr:hover{background:#dff0e6}
+  tfoot td{font-weight:800;background:var(--guinda-osc);color:#fff}
+  .celda-pct{display:flex;align-items:center;gap:10px;justify-content:flex-end}
+  .celda-pct > span:first-child{min-width:52px}
+  .mini-barra{width:74px;height:8px;background:#e3e3e3;border-radius:5px;overflow:hidden;flex:none}
+  .mini-barra i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--verde),var(--guinda));transition:width 1.1s ease}
+
+  .pastel-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:34px;align-items:center;background:#fff;border-radius:16px;padding:30px;box-shadow:0 4px 18px rgba(0,0,0,.09)}
+  .pastel-svg{display:block;width:100%;max-width:280px;margin:0 auto}
+  .pastel-svg .seg{transition:stroke-dasharray 1.3s ease}
+  .leyenda{list-style:none;display:grid;gap:14px}
+  .leyenda li{display:flex;align-items:center;gap:12px;font-size:.96rem;padding-bottom:12px;border-bottom:1px dashed #e2e2e2}
+  .leyenda li:last-child{border-bottom:none;padding-bottom:0}
+  .leyenda .punto{width:16px;height:16px;border-radius:5px;flex:none}
+  .leyenda .valor{margin-left:auto;font-weight:800;color:var(--guinda);white-space:nowrap;font-variant-numeric:tabular-nums}
+  .nota{font-size:.85rem;color:#777;margin-top:16px;text-align:left}
+
+  /* COMPROMISOS */
+  .compromisos{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+  .comp{display:flex;gap:14px;align-items:flex-start;background:#fff;padding:18px;border-radius:14px;box-shadow:0 3px 12px rgba(0,0,0,.08)}
+  .comp span{font-size:2rem}
+
+  /* EQUIPO */
+  .equipo{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:20px}
+  .persona{text-align:center;background:#fff;padding:24px 14px;border-radius:16px;box-shadow:0 3px 12px rgba(0,0,0,.08)}
+  .avatar{width:84px;height:84px;border-radius:50%;background:linear-gradient(135deg,var(--guinda),var(--verde));margin:0 auto 12px;display:flex;align-items:center;justify-content:center;font-size:2.2rem;color:#fff}
+
+  /* FOOTER */
+  footer{background:var(--guinda-osc);color:#fff;text-align:center;padding:40px 20px}
+  footer p{opacity:.85;margin:4px 0}
+
+  /* animacion aparecer */
+  .aparece{opacity:0;transform:translateY(30px);transition:.7s}
+  .aparece.visible{opacity:1;transform:none}
+
+  @media(max-width:760px){
+    .pastel-grid{grid-template-columns:1fr;padding:24px}
+  }
+  @media(max-width:600px){nav ul{gap:12px}.btn.sec{margin:10px 0 0}}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="contenedor">
+    <div class="logo">♻️ CECyT 14 · Recicla</div>
+    <ul>
+      <li><a href="#porque">¿Por qué?</a></li>
+      <li><a href="#separar">Separación</a></li>
+      <li><a href="#juego">Juego</a></li>
+      <li><a href="#impacto">Impacto</a></li>
+      <li><a href="#consecuencias">Consecuencias</a></li>
+      <li><a href="#consejos">Consejos</a></li>
+      <li><a href="#datos">Muestreo</a></li>
+      <li><a href="#compromisos">Compromisos</a></li>
+      <li><a href="#equipo">Equipo</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero">
+  <span class="flota">♻️</span><span class="flota">🌱</span><span class="flota">🧴</span><span class="flota">📰</span>
+  <p class="escuela">Instituto Politécnico Nacional</p>
+  <h1>Una escuela que recicla,<br>un futuro que se transforma</h1>
+  <p>Proyecto de reciclaje del CECyT 14 "Luis Enrique Erro". Aprende a separar, reducir y reutilizar para cuidar nuestro plantel y nuestro planeta.</p>
+  <a href="#separar" class="btn">Aprende a separar</a>
+  <a href="#juego" class="btn sec">Jugar ahora</a>
+  <svg class="ola" viewBox="0 0 1440 80" preserveAspectRatio="none" height="70"><path fill="#fff" d="M0,40 C240,90 480,0 720,40 C960,80 1200,10 1440,45 L1440,80 L0,80 Z"/></svg>
+</header>
+
+<!-- CONTADORES -->
+<section>
+  <div class="contenedor">
+    <h2>Nuestro reto en números</h2>
+    <p class="sub"></p>
+    <div class="stats aparece">
+      <div class="stat"><div class="num" data-meta="500">0</div><small>botellas PET por recolectar</small></div>
+      <div class="stat"><div class="num" data-meta="120">0</div><small>kg de papel y cartón</small></div>
+      <div class="stat"><div class="num" data-meta="500">0</div><small>estudiantes concientizados</small></div>
+    </div>
+  </div>
+</section>
+
+<!-- POR QUE -->
+<section id="porque" class="fondo-gris">
+  <div class="contenedor">
+    <h2>¿Por qué reciclar en la escuela?</h2>
+    <p class="sub">Cada pequeña acción dentro del plantel suma a un cambio grande.</p>
+    <div class="tarjetas">
+      <div class="tarjeta aparece"><div class="ico">🌎</div><h3>Cuidamos el planeta</h3><p>Reciclar reduce la contaminación del suelo, del agua y del aire, y disminuye la basura que termina en tiraderos.</p></div>
+      <div class="tarjeta aparece"><div class="ico">⚡</div><h3>Ahorramos recursos</h3><p>Fabricar con material reciclado consume menos energía, agua y materias primas que producir desde cero.</p></div>
+      <div class="tarjeta aparece"><div class="ico">🎓</div><h3>Formamos cultura</h3><p>Como politécnicos, podemos ser ejemplo de responsabilidad ambiental y llevar estos hábitos a casa y a la comunidad.</p></div>
+      <div class="tarjeta aparece"><div class="ico">💡</div><h3>Fomentamos innovación</h3><p>Los residuos pueden convertirse en proyectos, prototipos y soluciones creativas desarrolladas por estudiantes.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- SEPARACION -->
+<section id="separar">
+  <div class="contenedor">
+    <h2>¿Cómo separamos los residuos?</h2>
+    <p class="sub">Ubica el contenedor correcto para cada tipo de residuo.</p>
+    <div class="botes">
+      <div class="bote azul aparece"><div class="ico">🧴</div><h3>Plásticos y latas</h3><ul><li>Botellas PET</li><li>Latas de aluminio</li><li>Envases limpios</li></ul></div>
+      <div class="bote verde aparece"><div class="ico">🍎</div><h3>Orgánicos</h3><ul><li>Restos de fruta</li><li>Cáscaras</li><li>Residuos de jardín</li></ul></div>
+      <div class="bote amarillo aparece"><div class="ico">📄</div><h3>Papel y cartón</h3><ul><li>Hojas y cuadernos</li><li>Cajas de cartón</li><li>Periódicos</li></ul></div>
+      <div class="bote gris aparece"><div class="ico">🗑️</div><h3>No reciclables</h3><ul><li>Servilletas sucias</li><li>Envolturas metalizadas</li><li>Unicel</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- JUEGO -->
+<section id="juego" class="fondo-gris">
+  <div class="contenedor" style="max-width:700px">
+    <h2>Juego: ¿A dónde va?</h2>
+    <p class="sub">Elige el contenedor correcto. ¡Demuestra cuánto sabes!</p>
+    <div class="juego">
+      <div id="objeto">🧴</div>
+      <div id="nombreObjeto">Botella de plástico</div>
+      <div class="opciones" id="opciones">
+        <button type="button" class="o-azul" data-c="plastico">Plásticos y latas</button>
+        <button type="button" class="o-verde" data-c="organico">Orgánicos</button>
+        <button type="button" class="o-amarillo" data-c="papel">Papel y cartón</button>
+        <button type="button" class="o-gris" data-c="basura">No reciclables</button>
+      </div>
+      <div id="mensaje"></div>
+      <div id="puntos">Puntos: 0 / 10</div>
+      <button type="button" class="btn" id="reiniciar" style="display:none;margin-top:16px">Jugar otra vez</button>
+    </div>
+  </div>
+</section>
+
+<!-- IMPACTO -->
+<section id="impacto">
+  <div class="contenedor" style="max-width:800px">
+    <h2>¿Cuánto tarda en degradarse?</h2>
+    <p class="sub">Cifras aproximadas; varían según el ambiente y el material.</p>
+    <div class="barras" id="barras">
+      <div class="fila"><div class="etq"><span>🍎 Cáscara de fruta</span><span>2 a 5 semanas</span></div><div class="barra"><div data-w="3"></div></div></div>
+      <div class="fila"><div class="etq"><span>📄 Papel</span><span>2 a 5 meses</span></div><div class="barra"><div data-w="10"></div></div></div>
+      <div class="fila"><div class="etq"><span>🥫 Lata de aluminio</span><span>~200 años</span></div><div class="barra"><div data-w="55"></div></div></div>
+      <div class="fila"><div class="etq"><span>🧴 Botella de plástico</span><span>~450 años</span></div><div class="barra"><div data-w="85"></div></div></div>
+      <div class="fila"><div class="etq"><span>🍾 Vidrio</span><span>más de 1,000 años</span></div><div class="barra"><div data-w="100"></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CONSECUENCIAS ===== -->
+<section id="consecuencias">
+  <div class="contenedor">
+    <h2>¿Qué pasa si no reciclamos?</h2>
+    <p class="sub">No separar los residuos tiene consecuencias que ya se notan en el plantel y en el planeta.</p>
+    <div class="tarjetas">
+      <div class="tarjeta roja aparece"><div class="ico">🌊</div><h3>Contaminamos el agua</h3><p>Plásticos y residuos llegan a drenajes, ríos y mares. Con el tiempo se fragmentan en microplásticos que terminan en el agua y en los alimentos.</p></div>
+      <div class="tarjeta roja aparece"><div class="ico">🌱</div><h3>Dañamos el suelo</h3><p>La basura mezclada libera sustancias tóxicas, empobrece la tierra y tapa coladeras, lo que provoca encharcamientos e inundaciones.</p></div>
+      <div class="tarjeta roja aparece"><div class="ico">🌫️</div><h3>Contaminamos el aire</h3><p>Quemar basura o producir materiales desde cero emite gases de efecto invernadero y partículas que afectan la calidad del aire.</p></div>
+      <div class="tarjeta roja aparece"><div class="ico">🐢</div><h3>Afectamos a la fauna</h3><p>Animales confunden residuos con comida o quedan atrapados en ellos; muchos mueren por ingerir plástico.</p></div>
+      <div class="tarjeta roja aparece"><div class="ico">🏫</div><h3>Ensuciamos el plantel</h3><p>Salones y pasillos con basura generan malos olores, plagas y focos de infección que ponen en riesgo la salud de la comunidad.</p></div>
+      <div class="tarjeta roja aparece"><div class="ico">💸</div><h3>Desperdiciamos recursos</h3><p>Se pierden materiales que podrían reutilizarse y se gasta más energía, agua y dinero en producir cosas nuevas y en manejar la basura.</p></div>
+    </div>
+    <div class="aviso aparece">
+      <strong>Recuerda:</strong> la basura que no se separa no desaparece. Un solo residuo mal dispuesto puede tardar cientos de años en degradarse y contamina durante todo ese tiempo.
+    </div>
+  </div>
+</section>
+
+<!-- ===== CONSEJOS ===== -->
+<section id="consejos" class="fondo-gris">
+  <div class="contenedor">
+    <h2>Consejos para reciclar mejor</h2>
+    <p class="sub">Pequeños hábitos que hacen una gran diferencia dentro y fuera del aula.</p>
+    <div class="consejos">
+      <div class="consejo aparece"><span class="num">1</span><div><strong>Enjuaga los envases</strong><p>Retira restos de comida o bebida antes de tirarlos: el material reciclable vale más limpio y no contamina a los demás.</p></div></div>
+      <div class="consejo aparece"><span class="num">2</span><div><strong>Aplasta botellas y latas</strong><p>Reduce su volumen para que quepan más residuos en cada contenedor y se aproveche mejor el espacio.</p></div></div>
+      <div class="consejo aparece"><span class="num">3</span><div><strong>Separa desde el origen</strong><p>Ten botes distintos en el salón y en casa. Evita mezclar lo reciclable con la basura común.</p></div></div>
+      <div class="consejo aparece"><span class="num">4</span><div><strong>Revisa el símbolo de reciclaje</strong><p>Identifica si es PET, cartón, aluminio o vidrio antes de decidir en qué contenedor colocarlo.</p></div></div>
+      <div class="consejo aparece"><span class="num">5</span><div><strong>No mezcles residuos sucios</strong><p>Servilletas con grasa, unicel con comida o envolturas metalizadas van a “No reciclables”.</p></div></div>
+      <div class="consejo aparece"><span class="num">6</span><div><strong>Reutiliza antes de reciclar</strong><p>Usa ambas caras de las hojas, aprovecha cuadernos viejos y reutiliza frascos o cajas para organizar.</p></div></div>
+      <div class="consejo aparece"><span class="num">7</span><div><strong>Lleva tu botella y bolsa reutilizable</strong><p>Evita envases de un solo uso y reduce la cantidad de residuos que generas cada día.</p></div></div>
+      <div class="consejo aparece"><span class="num">8</span><div><strong>Participa en las campañas del plantel</strong><p>Súmate a los acopios de PET, papel, cartón y residuos electrónicos que organiza la escuela.</p></div></div>
+    </div>
+    <div class="dato-clave aparece">
+      💡 <strong>Dato clave:</strong> reciclar una tonelada de papel puede salvar alrededor de 17 árboles y ahorrar miles de litros de agua. ¡Cada hoja cuenta!
+    </div>
+  </div>
+</section>
+
+<!-- ===== MUESTREO DE PAPEL ===== -->
+<section id="datos">
+  <div class="contenedor">
+    <h2>Muestreo de papel en el plantel</h2>
+    <p class="sub">Peso del papel recolectado por zona y salón · 1 hoja equivale a 4.5 g</p>
+
+    <div class="resumen aparece">
+      <div class="res-item"><span class="res-ico">📄</span><div><strong>79.0 g</strong><small>papel recolectado en total</small></div></div>
+      <div class="res-item"><span class="res-ico">📃</span><div><strong>17.6</strong><small>hojas equivalentes</small></div></div>
+      <div class="res-item"><span class="res-ico">🏫</span><div><strong>14</strong><small>zonas muestreadas</small></div></div>
+    </div>
+
+    <h3 class="subtitulo">1. Tabla por salón y zona (total 79.0 g)</h3>
+    <div class="tabla-wrap aparece">
+      <div class="tabla-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>Zona / Salón</th>
+              <th class="num">Peso (g)</th>
+              <th class="num">Hojas equiv. (÷4.5)</th>
+              <th class="num">% del total</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Pasillos</td><td class="num">15.0</td><td class="num">3.3</td><td class="num"><span class="celda-pct"><span>19.0 %</span><span class="mini-barra"><i data-w="100"></i></span></span></td></tr>
+            <tr><td>Salón 3IM7 (grupo propio)</td><td class="num">12.0</td><td class="num">2.7</td><td class="num"><span class="celda-pct"><span>15.2 %</span><span class="mini-barra"><i data-w="80"></i></span></span></td></tr>
+            <tr><td>Patio / cafetería</td><td class="num">12.0</td><td class="num">2.7</td><td class="num"><span class="celda-pct"><span>15.2 %</span><span class="mini-barra"><i data-w="80"></i></span></span></td></tr>
+            <tr><td>Otros (oficinas, dirección)</td><td class="num">5.5</td><td class="num">1.2</td><td class="num"><span class="celda-pct"><span>7.0 %</span><span class="mini-barra"><i data-w="37"></i></span></span></td></tr>
+            <tr><td>Salón 1IM5</td><td class="num">5.0</td><td class="num">1.1</td><td class="num"><span class="celda-pct"><span>6.3 %</span><span class="mini-barra"><i data-w="33"></i></span></span></td></tr>
+            <tr><td>Biblioteca</td><td class="num">4.5</td><td class="num">1.0</td><td class="num"><span class="celda-pct"><span>5.7 %</span><span class="mini-barra"><i data-w="30"></i></span></span></td></tr>
+            <tr><td>Salón 5IM1</td><td class="num">4.5</td><td class="num">1.0</td><td class="num"><span class="celda-pct"><span>5.7 %</span><span class="mini-barra"><i data-w="30"></i></span></span></td></tr>
+            <tr><td>Salón 1IM3</td><td class="num">4.0</td><td class="num">0.9</td><td class="num"><span class="celda-pct"><span>5.1 %</span><span class="mini-barra"><i data-w="27"></i></span></span></td></tr>
+            <tr><td>Salón 3IM2</td><td class="num">3.5</td><td class="num">0.8</td><td class="num"><span class="celda-pct"><span>4.4 %</span><span class="mini-barra"><i data-w="23"></i></span></span></td></tr>
+            <tr><td>Salón 1IM1</td><td class="num">3.0</td><td class="num">0.7</td><td class="num"><span class="celda-pct"><span>3.8 %</span><span class="mini-barra"><i data-w="20"></i></span></span></td></tr>
+            <tr><td>Salón 5IM3</td><td class="num">3.0</td><td class="num">0.7</td><td class="num"><span class="celda-pct"><span>3.8 %</span><span class="mini-barra"><i data-w="20"></i></span></span></td></tr>
+            <tr><td>Salón 1IM2</td><td class="num">2.5</td><td class="num">0.6</td><td class="num"><span class="celda-pct"><span>3.2 %</span><span class="mini-barra"><i data-w="17"></i></span></span></td></tr>
+            <tr><td>Baños</td><td class="num">2.5</td><td class="num">0.6</td><td class="num"><span class="celda-pct"><span>3.2 %</span><span class="mini-barra"><i data-w="17"></i></span></span></td></tr>
+            <tr><td>Explanada</td><td class="num">2.0</td><td class="num">0.4</td><td class="num"><span class="celda-pct"><span>2.5 %</span><span class="mini-barra"><i data-w="13"></i></span></span></td></tr>
+          </tbody>
+          <tfoot>
+            <tr><td>TOTAL</td><td class="num">79.0</td><td class="num">17.6</td><td class="num">100 %</td></tr>
+          </tfoot>
+        </table>
+      </div>
+    </div>
+
+    <h3 class="subtitulo">2. Agrupado por categoría</h3>
+    <div class="pastel-grid aparece">
+      <div class="pastel">
+        <svg class="pastel-svg" viewBox="0 0 220 220" role="img" aria-label="Distribución del papel recolectado por categoría">
+          <g transform="translate(110,110) rotate(-90)">
+            <circle class="seg" r="80" fill="none" stroke="#6b1d45" stroke-width="38"
+                    stroke-dasharray="0 502.65" stroke-dashoffset="0" data-len="238.76"/>
+            <circle class="seg" r="80" fill="none" stroke="#2e9e5b" stroke-width="38"
+                    stroke-dasharray="0 502.65" stroke-dashoffset="-238.76" data-len="95.50"/>
+            <circle class="seg" r="80" fill="none" stroke="#2a7fd4" stroke-width="38"
+                    stroke-dasharray="0 502.65" stroke-dashoffset="-334.26" data-len="133.71"/>
+            <circle class="seg" r="80" fill="none" stroke="#f4b400" stroke-width="38"
+                    stroke-dasharray="0 502.65" stroke-dashoffset="-467.97" data-len="35.19"/>
+          </g>
+          <text x="110" y="104" text-anchor="middle" font-size="27" font-weight="800" fill="#6b1d45">79.0 g</text>
+          <text x="110" y="126" text-anchor="middle" font-size="12" fill="#777">papel total</text>
+        </svg>
+      </div>
+      <div>
+        <ul class="leyenda">
+          <li><span class="punto" style="background:#6b1d45"></span><span>Salones (8 grupos)</span><span class="valor">37.5 g · 47.5 %</span></li>
+          <li><span class="punto" style="background:#2e9e5b"></span><span>Pasillos</span><span class="valor">15.0 g · 19.0 %</span></li>
+          <li><span class="punto" style="background:#2a7fd4"></span><span>Áreas comunes</span><span class="valor">21.0 g · 26.6 %</span></li>
+          <li><span class="punto" style="background:#f4b400"></span><span>Otros / oficinas</span><span class="valor">5.5 g · 7.0 %</span></li>
+        </ul>
+        <p class="nota">Áreas comunes = patio / cafetería, biblioteca, baños y explanada. Los porcentajes pueden variar ligeramente por redondeo.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COMPROMISOS -->
+<section id="compromisos" class="fondo-gris">
+  <div class="contenedor">
+    <h2>Las 3 R y nuestros compromisos</h2>
+    <p class="sub">Reducir, Reutilizar y Reciclar, empezando hoy.</p>
+    <div class="compromisos">
+      <div class="comp aparece"><span>🚰</span><div><strong>Reducir</strong><br>Lleva tu botella rellenable y evita envases de un solo uso.</div></div>
+      <div class="comp aparece"><span>✏️</span><div><strong>Reutilizar</strong><br>Usa ambos lados de las hojas y reutiliza cuadernos y materiales.</div></div>
+      <div class="comp aparece"><span>♻️</span><div><strong>Reciclar</strong><br>Deposita cada residuo en su contenedor y mantén los envases limpios.</div></div>
+      <div class="comp aparece"><span>📣</span><div><strong>Difundir</strong><br>Invita a tus compañeros y profesores a sumarse al proyecto.</div></div>
+      <div class="comp aparece"><span>🧹</span><div><strong>Mantener limpio</strong><br>Cuida salones, pasillos, canchas y áreas verdes del plantel.</div></div>
+      <div class="comp aparece"><span>🔧</span><div><strong>Innovar</strong><br>Crea proyectos politécnicos con materiales reciclados.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- EQUIPO -->
+<section id="equipo">
+  <div class="contenedor">
+    <h2>Equipo del proyecto</h2>
+    <p class="sub">Las personas detrás del proyecto.</p>
+    <div class="equipo">
+      <div class="persona aparece"><div class="avatar">👤</div><strong>Rojas García</strong><br><small>Investigación</small></div>
+      <div class="persona aparece"><div class="avatar">👤</div><strong>Reyes Gonzales</strong><br><small>Diseño</small></div>
+      <div class="persona aparece"><div class="avatar">👤</div><strong>Santos Lozano</strong><br><small>Programación</small></div>
+    </div>
+    <p style="text-align:center;margin-top:24px;color:#666">Asesor: <strong>Miguel Angel Aviles Trejo</strong> · Grupo: <strong>3IM7</strong></p>
+  </div>
+</section>
+
+<footer>
+  <h3>CECyT 14 "Luis Enrique Erro"</h3>
+  <p>Instituto Politécnico Nacional</p>
+  <p>"La Técnica al Servicio de la Patria"</p>
+  <p style="margin-top:14px;font-size:.85rem">Proyecto escolar de reciclaje · 2026 · Hecho con ♻️ y compromiso</p>
+</footer>
+
+<script>
+  // Animación al hacer scroll
+  const obs = new IntersectionObserver(es=>{
+    es.forEach(e=>{
+      if(e.isIntersecting){
+        e.target.classList.add('visible');
+        // contadores
+        e.target.querySelectorAll?.('[data-meta]').forEach(contar);
+      }
+    });
+  },{threshold:.2});
+  document.querySelectorAll('.aparece').forEach(el=>obs.observe(el));
+
+  function contar(el){
+    if(el.dataset.hecho) return;
+    el.dataset.hecho = 1;
+    const meta = +el.dataset.meta; let n = 0;
+    const paso = Math.max(1, Math.ceil(meta/60));
+    const t = setInterval(()=>{
+      n += paso;
+      if(n>=meta){n=meta;clearInterval(t)}
+      el.textContent = n.toLocaleString('es-MX');
+    },25);
+  }
+
+  // Barras de degradación
+  const barras = document.getElementById('barras');
+  new IntersectionObserver((es,o)=>{
+    if(es[0].isIntersecting){
+      barras.querySelectorAll('[data-w]').forEach(b=>b.style.width=b.dataset.w+'%');
+      o.disconnect();
+    }
+  },{threshold:.3}).observe(barras);
+
+  // ===== MUESTREO: barras de la tabla =====
+  const tablaMuestreo = document.querySelector('.tabla-wrap');
+  if(tablaMuestreo){
+    new IntersectionObserver((es,o)=>{
+      if(es[0].isIntersecting){
+        tablaMuestreo.querySelectorAll('.mini-barra i').forEach(b=>{
+          b.style.width = b.dataset.w + '%';
+        });
+        o.disconnect();
+      }
+    },{threshold:.15}).observe(tablaMuestreo);
+  }
+
+  // ===== MUESTREO: gráfica de pastel =====
+  const pastel = document.querySelector('.pastel-svg');
+  if(pastel){
+    const CIRC = 502.65; // 2 * PI * 80
+    new IntersectionObserver((es,o)=>{
+      if(es[0].isIntersecting){
+        pastel.querySelectorAll('.seg').forEach((c,i)=>{
+          setTimeout(()=>{
+            c.style.strokeDasharray = c.dataset.len + ' ' + CIRC;
+          }, i*180);
+        });
+        o.disconnect();
+      }
+    },{threshold:.4}).observe(pastel);
+  }
+
+  // Juego
+  const objetos = [
+    {e:'🧴',n:'Botella de plástico',c:'plastico'},
+    {e:'🥫',n:'Lata de refresco',c:'plastico'},
+    {e:'🍌',n:'Cáscara de plátano',c:'organico'},
+    {e:'🍎',n:'Corazón de manzana',c:'organico'},
+    {e:'📰',n:'Periódico',c:'papel'},
+    {e:'📦',n:'Caja de cartón',c:'papel'},
+    {e:'📓',n:'Hojas de cuaderno',c:'papel'},
+    {e:'🍿',n:'Envoltura de frituras',c:'basura'},
+    {e:'🧻',n:'Servilleta sucia',c:'basura'},
+    {e:'🥤',n:'Vaso de unicel',c:'basura'}
+  ];
+  const nombres={plastico:'Plásticos y latas',organico:'Orgánicos',papel:'Papel y cartón',basura:'No reciclables'};
+  const TOTAL = 10;
+  let cola = [], actual = null, puntos = 0, ronda = 0, bloqueado = false;
+  const elObj = document.getElementById('objeto');
+  const elNom = document.getElementById('nombreObjeto');
+  const elMsg = document.getElementById('mensaje');
+  const elPts = document.getElementById('puntos');
+  const elOpc = document.getElementById('opciones');
+  const elRei = document.getElementById('reiniciar');
+
+  function barajar(a){
+    a = a.slice();
+    for(let i=a.length-1;i>0;i--){
+      const j = Math.floor(Math.random()*(i+1));
+      [a[i],a[j]] = [a[j],a[i]];
+    }
+    return a;
+  }
+
+  function iniciar(){
+    cola = barajar(objetos).slice(0, TOTAL);
+    puntos = 0; ronda = 0; bloqueado = false;
+    elRei.style.display = 'none';
+    elOpc.style.display = 'flex';
+    elMsg.textContent = '';
+    siguiente();
+  }
+
+  function siguiente(){
+    if(ronda >= TOTAL){ terminar(); return; }
+    actual = cola[ronda];
+    elObj.textContent = actual.e;
+    elNom.textContent = actual.n;
+    elPts.textContent = 'Puntos: ' + puntos + ' / ' + TOTAL + '  ·  Objeto ' + (ronda+1) + ' de ' + TOTAL;
+    elMsg.textContent = '';
+    bloqueado = false;
+  }
+
+  function responder(c){
+    if(bloqueado || !actual) return;
+    bloqueado = true;
+    if(c === actual.c){
+      puntos++;
+      elMsg.style.color = '#2e9e5b';
+      elMsg.textContent = '¡Correcto! 🎉';
+    } else {
+      elMsg.style.color = '#c0392b';
+      elMsg.textContent = 'Casi. Va en: ' + nombres[actual.c];
+    }
+    ronda++;
+    elPts.textContent = 'Puntos: ' + puntos + ' / ' + TOTAL;
+    setTimeout(siguiente, 1100);
+  }
+
+  function terminar(){
+    elObj.textContent = puntos >= 8 ? '🏆' : puntos >= 5 ? '👏' : '🌱';
+    elNom.textContent = 'Resultado final: ' + puntos + ' de ' + TOTAL;
+    elMsg.style.color = '#6b1d45';
+    elMsg.textContent = puntos >= 8 ? '¡Eres un experto en reciclaje!' :
+                        puntos >= 5 ? '¡Muy bien! Sigue practicando.' :
+                        'Repasa la guía de separación e inténtalo de nuevo.';
+    elOpc.style.display = 'none';
+    elRei.style.display = 'inline-block';
+  }
+
+  elOpc.addEventListener('click', e => {
+    const b = e.target.closest('button[data-c]');
+    if(b) responder(b.dataset.c);
+  });
+  elRei.addEventListener('click', iniciar);
+  iniciar();
+</script>
+</body>
+</html>
